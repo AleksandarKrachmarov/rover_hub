@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Rover Hub - Projects{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/projects_list.css' %}">
+    <style>
+        .plist-card { position: relative; }
+        .plist-card__title { color: var(--text); }
+        .plist-card__link { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; display: block; }
+        .plist-card__tags .tag { position: relative; z-index: 2; }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="plist-head">
+        <div>
+            <p class="eyebrow">// build registry</p>
+            <h1>Projects Catalog</h1>
+        </div>
+        <p class="plist-counter mono">
+            <span class="dot" aria-hidden="true"></span>
+            Showing <strong>{{ shown_projects_count }}</strong> of
+            <strong>{{ total_projects_count }}</strong> projects
+        </p>
+    </div>
+
+    <form class="plist-toolbar" method="get" action="{% url 'projects:projects_list' %}">
+        <input
+            class="plist-toolbar__search"
+            type="text"
+            name="search"
+            placeholder="Search by project name..."
+            value="{{ current_search }}"
+        >
+
+        <select name="status">
+            <option value="">All statuses</option>
+            {% for value, label in statuses %}
+                <option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="tag">
+            <option value="">All tags</option>
+            {% for t in tags %}
+                <option value="{{ t.slug }}" {% if selected_tag == t.slug %}selected{% endif %}>
+                    {{ t.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="creator">
+            <option value="">All creators</option>
+            {% for u in creators %}
+                <option value="{{ u.username }}" {% if selected_creator == u.username %}selected{% endif %}>
+                    {{ u.username }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="sort">
+            <option value="newest" {% if selected_sort == 'newest' %}selected{% endif %}>Newest first</option>
+            <option value="oldest" {% if selected_sort == 'oldest' %}selected{% endif %}>Oldest first</option>
+            <option value="name_asc" {% if selected_sort == 'name_asc' %}selected{% endif %}>Name (A–Z)</option>
+            <option value="name_desc" {% if selected_sort == 'name_desc' %}selected{% endif %}>Name (Z–A)</option>
+        </select>
+
+        <div class="plist-toolbar__actions">
+            <button type="submit" class="btn btn--primary btn--sm">Apply</button>
+            <a class="btn btn--sm" href="{% url 'projects:projects_list' %}">Reset filters</a>
+        </div>
+    </form>
+
+    {% if projects %}
+        <ul class="plist-grid">
+            {% for project in projects %}
+                <li class="plist-card">
+                    <div class="plist-card__media">
+                        {% if project.cover_image %}
+                            <img src="{{ project.cover_image.url }}" alt="{{ project.name }}" loading="lazy">
+                        {% else %}
+                            <div class="plist-card__placeholder" role="img" aria-label="No cover image for {{ project.name }}">
+                                <span class="mono">NO VISUAL FEED</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <h3 class="plist-card__title">{{ project.name }}</h3>
+                    <p class="plist-card__meta mono">
+                        <span class="tag tag--accent">{{ project.get_status_display }}</span>
+                        <span><strong>Creator:</strong> {{ project.creator.username }}</span>
+                    </p>
+                    <p class="plist-card__desc">{{ project.description|truncatewords:25 }}</p>
+
+                    {% if project.tags.all %}
+                        <p class="plist-card__tags">
+                            <span class="mono plist-card__tags-label">Tags:</span>
+                            {% for t in project.tags.all %}
+                                <a class="tag" href="{% url 'projects:projects_list' %}?tag={{ t.slug }}">#{{ t.name }}</a>
+                            {% endfor %}
+                        </p>
+                    {% endif %}
+
+                    <a class="plist-card__link" href="{% url 'projects:project_detail' project.pk %}" aria-label="View project: {{ project.name }}"></a>
+                </li>
+            {% endfor %}
+        </ul>
+
+        {% if is_paginated %}
+            <nav class="plist-pager" aria-label="Pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?{% if str_query %}{{ str_query }}&{% endif %}page={{ page_obj.previous_page_number }}" class="btn btn--sm">Previous</a>
+                {% endif %}
+
+                <span class="mono plist-pager__info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+                {% if page_obj.has_next %}
+                    <a href="?{% if str_query %}{{ str_query }}&{% endif %}page={{ page_obj.next_page_number }}" class="btn btn--sm">Next</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    {% else %}
+        <div class="empty">
+            <p class="empty__code">// NO SIGNAL</p>
+            <p>No projects match your criteria.</p>
+        </div>
+    {% endif %}
+{% endblock %}

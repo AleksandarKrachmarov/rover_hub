@@ -1,19 +1,49 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Log In{% endblock %}
 
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
 {% block content %}
-    <h1>Log In</h1>
+    <section class="auth">
+        <div class="auth-card">
+            <header class="auth-card__head">
+                <p class="eyebrow">// operator access</p>
+                <h1>Log In</h1>
+                <p class="auth-card__sub mono">authenticate to continue</p>
+            </header>
 
-    {% if form.non_field_errors %}
-        <div>{{ form.non_field_errors }}</div>
-    {% endif %}
+            {% if form.non_field_errors %}
+                <div class="auth-alert" role="alert">{{ form.non_field_errors }}</div>
+            {% endif %}
 
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Log in</button>
-    </form>
+            <form class="auth-form" method="post" novalidate>
+                {% csrf_token %}
+                {% for field in form %}
+                    {% if field.is_hidden %}
+                        {{ field }}
+                    {% else %}
+                        <div class="auth-field{% if field.errors %} auth-field--error{% endif %}">
+                            <label class="auth-field__label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.help_text %}
+                                <div class="auth-field__help">{{ field.help_text|safe }}</div>
+                            {% endif %}
+                            {% if field.errors %}
+                                <ul class="auth-field__errors" role="alert">
+                                    {% for error in field.errors %}<li>{{ error }}</li>{% endfor %}
+                                </ul>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+                <button type="submit" class="btn btn--primary auth-form__submit">Log in</button>
+            </form>
 
-    <p>Don't have an account? <a href="{% url 'accounts:register' %}">Register</a></p>
+            <p class="auth-card__foot">Don't have an account? <a href="{% url 'accounts:register' %}">Register</a></p>
+        </div>
+    </section>
 {% endblock %}

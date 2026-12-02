@@ -1,8 +1,91 @@
 {% extends 'base.html' %}
 
-{% block title %}Home - Test{% endblock %}
+{% block title %}Rover Hub - Home{% endblock %}
 
 {% block content %}
-    <h1>Core Home (Temporary Test Page)</h1>
-    <p>If you see this after register or logout, redirects work properly.</p>
+    <section class="hero">
+        <div class="hero__badge">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Registry <b>online</b></span>
+        </div>
+        <h1>Build rovers. <span>Document everything.</span></h1>
+        <p class="hero__lead">
+            Rover Hub is a community workshop for robotics and hardware makers.
+            Document your builds, track every component in your bill of materials,
+            and post milestone logs so others can learn from what worked&mdash;and what burned out.
+        </p>
+        <div class="hero__cta">
+            <a href="#workflow" class="btn btn--primary">View workflow</a>
+            <a href="#announcements" class="btn">Read announcements</a>
+        </div>
+    </section>
+
+    <section class="section" id="workflow">
+        <div class="section__head">
+            <h2>Build workflow</h2>
+            <span class="tag">3 steps</span>
+        </div>
+        <div class="workflow">
+            <article class="step">
+                <span class="step__num">01 //</span>
+                <h3>Initialize Project</h3>
+                <p>Name your rover, describe the goal, and set the chassis, drivetrain and controller you plan to use.</p>
+            </article>
+            <article class="step">
+                <span class="step__num">02 //</span>
+                <h3>Log Components</h3>
+                <p>Add motors, sensors, boards and batteries to your BOM with quantities, part numbers and notes.</p>
+            </article>
+            <article class="step">
+                <span class="step__num">03 //</span>
+                <h3>Track Build Logs</h3>
+                <p>Post milestone entries as you go: first drive test, wiring changes, firmware fixes, field results.</p>
+            </article>
+
+            <aside class="telemetry" aria-label="Live telemetry">
+                <div class="telemetry__label"><span class="dot" aria-hidden="true"></span> Projects registered</div>
+                <div class="telemetry__value">{{ projects_count }}</div>
+                <div class="telemetry__meta">// LIVE</div>
+            </aside>
+        </div>
+    </section>
+
+    <section class="section" id="announcements">
+        <div class="section__head">
+            <h2>Latest Announcements</h2>
+            <span class="tag tag--accent">feed</span>
+        </div>
+
+        {% if announcements %}
+            <ul class="feed">
+                {% for item in announcements %}
+                    <li class="feed__item">
+                        <div class="feed__meta">
+                            <span class="tag">notice</span>
+                            <time>{{ item.created_at|date:"Y-m-d H:i" }}</time>
+                        </div>
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.content }}</p>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="empty">
+                <div class="empty__code">// NO SIGNAL</div>
+                <p>No active announcements right now. Check back after the next maintainer update.</p>
+            </div>
+        {% endif %}
+    </section>
+
+    <script>
+        document.querySelectorAll('.hero__cta a[href^="#"]').forEach(function (link) {
+            link.addEventListener('click', function (event) {
+                var target = document.getElementById(link.getAttribute('href').slice(1));
+                if (!target) { return; }
+                event.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                history.pushState(null, '', link.getAttribute('href'));
+            });
+        });
+    </script>
 {% endblock %}

@@ -1,0 +1,128 @@
+/* Rover Hub — Auth pages (login / register). Extends main.css variables. */
+
+.auth {
+    display: flex;
+    justify-content: center;
+    padding: 8px 0;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    padding: 28px;
+}
+
+.auth-card__head {
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+.auth-card__head h1 { margin: 0 0 6px; font-size: 1.6rem; }
+.auth-card__head .eyebrow { margin-bottom: 8px; }
+.auth-card__sub {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+}
+.auth-card__sub::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ok);
+    flex-shrink: 0;
+}
+
+/* ---------- Form ---------- */
+.auth-form { display: grid; gap: 16px; }
+
+.auth-field { display: grid; gap: 6px; }
+.auth-field__label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+.auth-field input:not([type="checkbox"]):not([type="radio"]),
+.auth-field select,
+.auth-field textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    transition: border-color .15s, box-shadow .15s;
+}
+.auth-field input::placeholder { color: var(--text-dim); opacity: 0.7; }
+.auth-field input:focus,
+.auth-field select:focus,
+.auth-field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.auth-field__help {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--text-dim);
+}
+.auth-field__help ul { margin: 4px 0 0; padding-left: 18px; }
+.auth-field__help li { margin: 2px 0; }
+
+/* ---------- Errors ---------- */
+.auth-field--error input:not([type="checkbox"]):not([type="radio"]),
+.auth-field--error select,
+.auth-field--error textarea { border-color: #ef4444; }
+.auth-field--error .auth-field__label { color: #f87171; }
+
+.auth-field__errors,
+.auth-alert ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.auth-field__errors li,
+.auth-alert li {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: #fca5a5;
+}
+.auth-field__errors li::before,
+.auth-alert li::before { content: "! "; font-weight: 700; color: #ef4444; }
+
+.auth-alert {
+    margin-bottom: 18px;
+    padding: 10px 14px;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    border-left: 3px solid #ef4444;
+}
+
+/* ---------- Actions ---------- */
+.auth-form__submit { width: 100%; justify-content: center; margin-top: 4px; padding: 12px 18px; }
+
+.auth-card__foot {
+    margin: 20px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .auth-card { padding: 20px 16px; }
+    .auth-card__head h1 { font-size: 1.4rem; }
+}

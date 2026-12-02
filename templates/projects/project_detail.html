@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ project.name }} - Rover Hub{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/project_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+    <article class="pd">
+        <nav class="pd-crumbs mono" aria-label="Breadcrumb">
+            <a href="{% url 'projects:projects_list' %}">&larr; Back to Projects Registry</a>
+            <span class="pd-crumbs__sep" aria-hidden="true">/</span>
+            <span class="pd-crumbs__here">{{ project.name }}</span>
+        </nav>
+
+        <header class="pd-head">
+            <div class="pd-head__main">
+                <p class="eyebrow">// project inspection sheet</p>
+                <h1>{{ project.name }}</h1>
+                <span class="tag tag--accent pd-status">{{ project.get_status_display }}</span>
+            </div>
+
+            <dl class="pd-meta mono">
+                <div class="pd-meta__item">
+                    <dt>Creator</dt>
+                    <dd>{{ project.creator.username }}</dd>
+                </div>
+                <div class="pd-meta__item">
+                    <dt>Created</dt>
+                    <dd>{{ project.created_at|date:"Y-m-d" }}</dd>
+                </div>
+                <div class="pd-meta__item">
+                    <dt>Updated</dt>
+                    <dd>{{ project.updated_at|date:"Y-m-d H:i" }}</dd>
+                </div>
+            </dl>
+        </header>
+
+        {% if user_is_owner %}
+            <div class="pd-owner">
+                <span class="dot" aria-hidden="true"></span>
+                <span class="mono">Owner controls active</span>
+            </div>
+        {% endif %}
+
+        <div class="pd-layout">
+            <div class="pd-col">
+                <section class="pd-panel">
+                    <h2 class="pd-panel__title">System Overview</h2>
+                    <div class="pd-prose">{{ project.description|linebreaks }}</div>
+                </section>
+
+                <section class="pd-panel">
+                    <h2 class="pd-panel__title">
+                        Bill of Materials (Components)
+                        <span class="pd-count mono">{{ project.projectcomponent_set.all|length }}</span>
+                    </h2>
+                    {% if project.projectcomponent_set.all %}
+                        <ul class="pd-bom">
+                            {% for item in project.projectcomponent_set.all %}
+                                <li class="pd-bom__row">
+                                    <span class="pd-bom__name">{{ item.component.name }}</span>
+                                    <span class="tag">{{ item.component.get_category_display }}</span>
+                                    <span class="pd-bom__qty mono">&times; {{ item.quantity }}</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <div class="empty pd-empty">
+                            <p class="empty__code">// NO DATA</p>
+                            <p>No components logged for this build yet.</p>
+                        </div>
+                    {% endif %}
+                </section>
+
+                <section class="pd-panel">
+                    <h2 class="pd-panel__title">
+                        Build Logs
+                        <span class="pd-count mono">{{ project.logs.all|length }}</span>
+                    </h2>
+                    {% if project.logs.all %}
+                        <ol class="pd-timeline">
+                            {% for log in project.logs.all %}
+                                <li class="pd-log">
+                                    <div class="pd-log__meta mono">
+                                        <time>{{ log.created_at|date:"Y-m-d H:i" }}</time>
+                                        <span>by {{ log.author.username }}</span>
+                                    </div>
+                                    <h3 class="pd-log__title">{{ log.title|default:"Log Entry" }}</h3>
+                                    {% if log.photo %}
+                                        <img class="pd-log__photo" src="{{ log.photo.url }}" alt="{{ log.title }}" loading="lazy">
+                                    {% endif %}
+                                    <div class="pd-prose">{{ log.description|linebreaks }}</div>
+                                </li>
+                            {% endfor %}
+                        </ol>
+                    {% else %}
+                        <div class="empty pd-empty">
+                            <p class="empty__code">// NO DATA</p>
+                            <p>No build logs recorded yet.</p>
+                        </div>
+                    {% endif %}
+                </section>
+            </div>
+
+            <aside class="pd-side">
+                <section class="pd-panel">
+                    <h2 class="pd-panel__title">Visual Feed</h2>
+                    <div class="pd-cover">
+                        {% if project.cover_image %}
+                            <img src="{{ project.cover_image.url }}" alt="{{ project.name }}">
+                        {% else %}
+                            <div class="pd-cover__placeholder" role="img" aria-label="No cover image for {{ project.name }}">
+                                <span class="mono">NO VISUAL FEED</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                </section>
+
+                <section class="pd-panel">
+                    <h2 class="pd-panel__title">Tags</h2>
+                    {% if project.tags.all %}
+                        <p class="pd-tags">
+                            {% for t in project.tags.all %}
+                                <a class="tag" href="{% url 'projects:projects_list' %}?tag={{ t.slug }}">#{{ t.name }}</a>
+                            {% endfor %}
+                        </p>
+                    {% else %}
+                        <p class="pd-none mono">// no tags assigned</p>
+                    {% endif %}
+                </section>
+            </aside>
+        </div>
+    </article>
+{% endblock %}

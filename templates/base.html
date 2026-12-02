@@ -1,32 +1,60 @@
-<!DOCTYPE html>
+{% load static %}<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}MVP Auth Test{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Rover Hub{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    {% block extra_head %}{% endblock %}
 </head>
 <body>
-    <header>
-        <p><strong>[DEV TEST BASE TEMPLATE]</strong></p>
+    <header class="navbar">
+        <div class="container navbar__inner">
+            <a class="brand" href="{% url 'core:home' %}">
+                <span class="brand__mark" aria-hidden="true"></span>
+                ROVER<span style="color:var(--accent)">/</span>HUB
+                <span class="brand__ver">v0.1</span>
+            </a>
 
-        <nav>
-            {% if user.is_authenticated %}
-                <span>Status: Logged in as <strong>{{ user.username }}</strong> ({{ user.email }})</span>
-                <form method="post" action="{% url 'accounts:logout' %}" style="display:inline; margin-left: 10px;">
-                    {% csrf_token %}
-                    <button type="submit">Log out</button>
-                </form>
-            {% else %}
-                <span>Status: Guest (Not logged in) |</span>
-                <a href="{% url 'accounts:login' %}">Log in</a> |
-                <a href="{% url 'accounts:register' %}">Register</a>
-            {% endif %}
-        </nav>
-        <hr>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+            <label for="nav-toggle" class="nav-burger">Menu</label>
+
+            <nav class="nav" aria-label="Main">
+                <a href="{% url 'core:home' %}">Home</a>
+                <a href="{% url 'projects:projects_list' %}">Projects</a>
+                {% if user.is_authenticated %}
+                    <span class="nav__user">
+                        <span class="dot" aria-hidden="true"></span>
+                        <span><strong>{{ user.username }}</strong></span>
+                    </span>
+                    <form class="nav__form" method="post" action="{% url 'accounts:logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn--sm">Log out</button>
+                    </form>
+                {% else %}
+                    <span class="nav__user">
+                        <span class="dot dot--off" aria-hidden="true"></span>
+                        <span>guest</span>
+                    </span>
+                    <a href="{% url 'accounts:login' %}">Log in</a>
+                    <a href="{% url 'accounts:register' %}" class="btn btn--primary btn--sm">Register</a>
+                {% endif %}
+            </nav>
+        </div>
     </header>
 
-    <main>
-        {% block content %}
-        {% endblock %}
+    <main class="main">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
     </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <span class="footer__status"><span class="dot" aria-hidden="true"></span> ROVER HUB // community build registry</span>
+            <span>BOM tracking · build logs · open hardware</span>
+            <span>&copy; {% now "Y" %} Rover Hub</span>
+        </div>
+    </footer>
 </body>
 </html>

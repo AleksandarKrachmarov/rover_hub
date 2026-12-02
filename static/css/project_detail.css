@@ -1,0 +1,206 @@
+/* Rover Hub — Project detail (inspection sheet). Extends main.css variables. */
+
+.pd { display: grid; gap: 20px; }
+
+/* ---------- Breadcrumb ---------- */
+.pd-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+}
+.pd-crumbs__sep { color: var(--border); }
+.pd-crumbs__here { color: var(--text); overflow-wrap: anywhere; }
+
+/* ---------- Header ---------- */
+.pd-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 32px;
+    padding: 24px 28px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+}
+.pd-head h1 { margin: 0 0 12px; font-size: clamp(1.6rem, 4vw, 2.4rem); overflow-wrap: anywhere; }
+.pd-head .eyebrow { margin-bottom: 8px; }
+.pd-status { font-size: 0.75rem; padding: 4px 10px; }
+
+.pd-meta { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.pd-meta__item {
+    min-width: 110px;
+    padding: 8px 12px;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--ok);
+}
+.pd-meta dt {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+.pd-meta dd { margin: 2px 0 0; font-size: 0.85rem; color: var(--text); }
+
+/* ---------- Owner bar ---------- */
+.pd-owner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(255, 107, 0, 0.4);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+/* ---------- Layout ---------- */
+.pd-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 20px;
+    align-items: start;
+}
+.pd-col, .pd-side { display: grid; gap: 20px; min-width: 0; }
+
+.pd-panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    padding: 20px 22px;
+}
+.pd-panel__title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+.pd-count {
+    padding: 1px 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 0.72rem;
+    color: var(--ok);
+}
+
+.pd-prose > :first-child { margin-top: 0; }
+.pd-prose > :last-child { margin-bottom: 0; }
+.pd-prose p { color: var(--text-dim); overflow-wrap: anywhere; }
+
+/* ---------- Cover ---------- */
+.pd-cover {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--bg);
+}
+.pd-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pd-cover__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 20px 20px;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: var(--text-dim);
+}
+.pd-cover__placeholder span {
+    padding: 4px 10px;
+    border: 1px dashed var(--border);
+    background: var(--bg-panel);
+}
+
+/* ---------- Tags ---------- */
+.pd-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.pd-tags .tag:hover { color: var(--ok); border-color: var(--ok); text-decoration: none; }
+.pd-none { margin: 0; font-size: 0.78rem; color: var(--text-dim); }
+
+/* ---------- BOM ---------- */
+.pd-bom { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); }
+.pd-bom__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--bg);
+}
+.pd-bom__row:nth-child(even) { background: var(--bg-raised); }
+.pd-bom__row + .pd-bom__row { border-top: 1px solid var(--border); }
+.pd-bom__name { font-weight: 600; overflow-wrap: anywhere; }
+.pd-bom__qty { min-width: 40px; text-align: right; color: var(--ok); font-weight: 700; }
+
+/* ---------- Timeline ---------- */
+.pd-timeline {
+    list-style: none;
+    margin: 0 0 0 5px;
+    padding: 0 0 0 20px;
+    border-left: 1px solid var(--border);
+    display: grid;
+    gap: 18px;
+}
+.pd-log { position: relative; padding: 14px 16px; background: var(--bg); border: 1px solid var(--border); }
+.pd-log::before {
+    content: "";
+    position: absolute;
+    left: -26px;
+    top: 20px;
+    width: 11px;
+    height: 11px;
+    background: var(--bg-panel);
+    border: 2px solid var(--accent);
+}
+.pd-log__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-bottom: 6px;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+}
+.pd-log__meta time { color: var(--ok); }
+.pd-log__title { margin: 0 0 8px; font-size: 1.05rem; }
+.pd-log__photo {
+    display: block;
+    width: 100%;
+    max-height: 320px;
+    object-fit: cover;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+}
+
+/* ---------- Empty states ---------- */
+.pd-empty { padding: 24px 16px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .pd-layout { grid-template-columns: 1fr; }
+    .pd-side { order: -1; }
+}
+@media (max-width: 560px) {
+    .pd-head { padding: 18px 16px; }
+    .pd-panel { padding: 16px; }
+    .pd-meta { width: 100%; }
+    .pd-meta__item { flex: 1 1 100px; }
+    .pd-bom__row { grid-template-columns: minmax(0, 1fr) auto; }
+    .pd-bom__row .tag { grid-column: 1; justify-self: start; }
+    .pd-bom__qty { grid-row: 1; grid-column: 2; }
+}

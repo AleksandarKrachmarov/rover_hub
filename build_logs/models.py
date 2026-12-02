@@ -12,5 +12,8 @@ class BuildLog(models.Model):
     photo = models.ImageField(upload_to='build_logs/', blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
+    class Meta:
+        ordering = ['-created_at']
+
     def __str__(self):
         return f'Project: {self.project.name} - "{self.title}"'

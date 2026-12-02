@@ -20,7 +20,3 @@ class CustomLoginView(LoginView):
     template_name = 'accounts/login.html'
     redirect_authenticated_user = True
 
-class CustomLogoutView(LogoutView):
-    template_name = 'accounts/logout.html'
-    next_page = reverse_lazy('core:home')
-

@@ -35,7 +35,7 @@ class Project(models.Model):
     description = models.TextField()
     status = models.CharField(choices=Status.choices, max_length=20, default=Status.PLANNING)
     cover_image = models.ImageField(upload_to='projects/', blank=True, null=True)
-    creator = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    creator = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='projects')
     tags = models.ManyToManyField(Tag,  blank=True)
     components = models.ManyToManyField(
         Component,
