@@ -1,0 +1,171 @@
+.clist-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+.clist-head h1 { margin: 0; font-size: 1.8rem; }
+.clist-head .eyebrow { margin-bottom: 6px; }
+.clist-head__sub { margin: 6px 0 0; color: var(--text-dim); font-size: 0.95rem; }
+
+.clist-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--ok);
+    background: var(--bg-raised);
+    font-size: 0.8rem;
+    color: var(--text-dim);
+}
+.clist-counter strong { color: var(--ok); font-weight: 700; }
+
+.clist-toolbar {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 14px;
+    margin-bottom: 24px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+}
+.clist-toolbar::before {
+    content: "// FILTER CONSOLE";
+    grid-column: 1 / -1;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--text-dim);
+}
+.clist-toolbar input,
+.clist-toolbar select {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+}
+.clist-toolbar input::placeholder { color: var(--text-dim); }
+.clist-toolbar input:focus,
+.clist-toolbar select:focus { outline: none; border-color: var(--accent); }
+.clist-toolbar__actions { display: flex; gap: 10px; }
+
+.clist-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 16px;
+}
+.clist-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    transition: border-color .15s;
+}
+.clist-card:hover { border-color: var(--accent); }
+.clist-card::after {
+    content: "";
+    position: absolute;
+    top: 0; right: 0;
+    width: 14px; height: 14px;
+    border-left: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+}
+
+.clist-card__top { display: flex; align-items: center; gap: 14px; }
+
+.clist-avatar {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    overflow: hidden;
+}
+.clist-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.clist-avatar__fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 12px 12px;
+}
+
+.clist-identity { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.clist-card__name {
+    margin: 0;
+    font-size: 1.1rem;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.clist-card__fullname { margin: 0; font-size: 0.85rem; color: var(--text-dim); }
+
+.clist-role--moderator { color: var(--accent); border-color: rgba(255,107,0,0.4); background: var(--accent-dim); }
+.clist-role { display: inline-flex; align-items: center; gap: 6px; }
+.clist-role__dot { width: 6px; height: 6px; background: currentColor; flex-shrink: 0; }
+.clist-role--roboticist { color: var(--ok); border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.1); }
+
+.clist-card__bio {
+    margin: 0;
+    flex: 1;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    color: var(--text);
+    font-size: 0.92rem;
+}
+.clist-card__bio--empty { color: var(--text-dim); font-style: italic; }
+
+.clist-card__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.clist-stat { display: flex; flex-direction: column; margin: 0; line-height: 1.1; }
+.clist-stat__label { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); }
+.clist-stat__value { font-size: 1.6rem; font-weight: 700; color: var(--text); }
+
+.clist-pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 28px;
+}
+.clist-pager__info { font-size: 0.8rem; color: var(--text-dim); }
+.clist-empty__action { margin-top: 16px; }
+
+@media (max-width: 640px) {
+    .clist-toolbar { grid-template-columns: 1fr; }
+    .clist-toolbar__actions .btn { flex: 1; justify-content: center; }
+}

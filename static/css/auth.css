@@ -1,5 +1,3 @@
-/* Rover Hub — Auth pages (login / register). Extends main.css variables. */
-
 .auth {
     display: flex;
     justify-content: center;
@@ -39,7 +37,6 @@
     flex-shrink: 0;
 }
 
-/* ---------- Form ---------- */
 .auth-form { display: grid; gap: 16px; }
 
 .auth-field { display: grid; gap: 6px; }
@@ -81,7 +78,6 @@
 .auth-field__help ul { margin: 4px 0 0; padding-left: 18px; }
 .auth-field__help li { margin: 2px 0; }
 
-/* ---------- Errors ---------- */
 .auth-field--error input:not([type="checkbox"]):not([type="radio"]),
 .auth-field--error select,
 .auth-field--error textarea { border-color: #ef4444; }
@@ -110,7 +106,6 @@
     border-left: 3px solid #ef4444;
 }
 
-/* ---------- Actions ---------- */
 .auth-form__submit { width: 100%; justify-content: center; margin-top: 4px; padding: 12px 18px; }
 
 .auth-card__foot {

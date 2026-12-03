@@ -1,8 +1,5 @@
-/* Rover Hub — Project detail (inspection sheet). Extends main.css variables. */
-
 .pd { display: grid; gap: 20px; }
 
-/* ---------- Breadcrumb ---------- */
 .pd-crumbs {
     display: flex;
     flex-wrap: wrap;
@@ -14,7 +11,6 @@
 .pd-crumbs__sep { color: var(--border); }
 .pd-crumbs__here { color: var(--text); overflow-wrap: anywhere; }
 
-/* ---------- Header ---------- */
 .pd-head {
     display: flex;
     flex-wrap: wrap;
@@ -46,7 +42,6 @@
 }
 .pd-meta dd { margin: 2px 0 0; font-size: 0.85rem; color: var(--text); }
 
-/* ---------- Owner bar ---------- */
 .pd-owner {
     display: flex;
     align-items: center;
@@ -60,7 +55,6 @@
     color: var(--accent);
 }
 
-/* ---------- Layout ---------- */
 .pd-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 320px;
@@ -100,7 +94,6 @@
 .pd-prose > :last-child { margin-bottom: 0; }
 .pd-prose p { color: var(--text-dim); overflow-wrap: anywhere; }
 
-/* ---------- Cover ---------- */
 .pd-cover {
     aspect-ratio: 4 / 3;
     overflow: hidden;
@@ -128,12 +121,10 @@
     background: var(--bg-panel);
 }
 
-/* ---------- Tags ---------- */
 .pd-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
 .pd-tags .tag:hover { color: var(--ok); border-color: var(--ok); text-decoration: none; }
 .pd-none { margin: 0; font-size: 0.78rem; color: var(--text-dim); }
 
-/* ---------- BOM ---------- */
 .pd-bom { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); }
 .pd-bom__row {
     display: grid;
@@ -148,7 +139,6 @@
 .pd-bom__name { font-weight: 600; overflow-wrap: anywhere; }
 .pd-bom__qty { min-width: 40px; text-align: right; color: var(--ok); font-weight: 700; }
 
-/* ---------- Timeline ---------- */
 .pd-timeline {
     list-style: none;
     margin: 0 0 0 5px;
@@ -187,10 +177,8 @@
     border: 1px solid var(--border);
 }
 
-/* ---------- Empty states ---------- */
 .pd-empty { padding: 24px 16px; }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 900px) {
     .pd-layout { grid-template-columns: 1fr; }
     .pd-side { order: -1; }

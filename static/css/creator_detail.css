@@ -1,0 +1,113 @@
+.cdet-back { margin-bottom: 16px; font-size: 0.8rem; }
+.cdet-back a { color: var(--text-dim); }
+.cdet-back a:hover { color: var(--accent); text-decoration: none; }
+
+.cdet-profile {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr) minmax(180px, 0.6fr);
+    gap: 24px;
+    padding: 28px;
+    margin-bottom: 40px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+}
+.cdet-profile::after {
+    content: "";
+    position: absolute;
+    top: 0; right: 0;
+    width: 14px; height: 14px;
+    border-left: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+}
+
+.cdet-profile__id { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.cdet-avatar { width: 96px; height: 96px; }
+.cdet-avatar .clist-avatar__fallback { font-size: 1.8rem; background-size: 16px 16px; }
+
+.cdet-profile__meta { min-width: 0; }
+.cdet-profile__meta .eyebrow { margin: 10px 0 4px; }
+.cdet-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.cdet-role { padding: 4px 10px; font-size: 0.75rem; }
+.cdet-role__label { opacity: 0.65; }
+.cdet-joined { font-size: 0.72rem; color: var(--text-dim); }
+.cdet-name { margin: 0; font-size: 1.7rem; overflow-wrap: anywhere; }
+.cdet-fullname { margin: 4px 0 0; color: var(--text-dim); }
+
+.cdet-bio { padding-left: 24px; border-left: 1px dashed var(--border); }
+.cdet-bio p { margin: 8px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+.cdet-bio--empty { color: var(--text-dim); font-style: italic; }
+.cdet-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.cdet-telemetry {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--ok);
+}
+.cdet-stat { display: flex; flex-direction: column; gap: 6px; }
+.cdet-stat__value { font-size: 3rem; font-weight: 700; line-height: 1; color: var(--text); }
+
+.cdet-section-head h2 { margin: 0; font-size: 1.3rem; }
+
+.cdet-project__media {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--bg);
+}
+.cdet-project__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cdet-project__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 20px 20px;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: var(--text-dim);
+}
+.cdet-project__placeholder span {
+    padding: 4px 10px;
+    border: 1px dashed var(--border);
+    background: var(--bg-panel);
+}
+.cdet-project__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+}
+.cdet-project__title { margin: 0; font-size: 1.1rem; }
+.cdet-project__desc { margin: 0; flex: 1; color: var(--text-dim); font-size: 0.92rem; }
+.cdet-project .clist-card__foot { justify-content: flex-end; }
+
+@media (max-width: 960px) {
+    .cdet-profile { grid-template-columns: 1fr; }
+    .cdet-bio { padding-left: 0; border-left: 0; padding-top: 16px; border-top: 1px dashed var(--border); }
+    .cdet-telemetry { flex-direction: row; align-items: center; }
+    .cdet-stat__value { font-size: 2.2rem; }
+}
+@media (max-width: 480px) {
+    .cdet-profile { padding: 20px; }
+    .cdet-profile__id { flex-direction: column; align-items: flex-start; }
+}

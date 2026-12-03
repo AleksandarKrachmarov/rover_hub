@@ -1,7 +1,3 @@
-/* ==========================================================================
-   Rover Hub — Industrial / Lab Telemetry theme
-   ========================================================================== */
-
 :root {
     --bg: #0f1318;
     --bg-panel: #141920;
@@ -62,7 +58,6 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; letter-spacing: -0.01em; }
     padding: 0 20px;
 }
 
-/* ---------- Status dot ---------- */
 .dot {
     display: inline-block;
     width: 8px;
@@ -85,7 +80,6 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; letter-spacing: -0.01em; }
     .dot { animation: none; }
 }
 
-/* ---------- Buttons ---------- */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -109,7 +103,6 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; letter-spacing: -0.01em; }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ---------- Navbar ---------- */
 .navbar {
     position: sticky;
     top: 0;
@@ -195,7 +188,6 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; letter-spacing: -0.01em; }
     .nav-toggle:checked ~ .nav { display: flex; }
 }
 
-/* ---------- Main / Footer ---------- */
 .main { flex: 1; padding: 48px 0 72px; }
 
 .footer {
@@ -214,7 +206,6 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; letter-spacing: -0.01em; }
 }
 .footer__status { display: inline-flex; align-items: center; gap: 8px; }
 
-/* ---------- Panels / tags ---------- */
 .panel {
     background: var(--bg-panel);
     border: 1px solid var(--border);
@@ -255,7 +246,6 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; letter-spacing: -0.01em; }
 }
 .section__head h2 { margin: 0; font-size: 1.25rem; }
 
-/* ---------- Hero ---------- */
 .hero {
     background: var(--bg-panel);
     border: 1px solid var(--border);
@@ -286,7 +276,6 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; letter-spacing: -0.01em; }
     .hero { padding: 32px 22px; }
 }
 
-/* ---------- Workflow grid ---------- */
 .workflow {
     display: grid;
     grid-template-columns: repeat(3, 1fr) minmax(220px, 0.9fr);
@@ -344,7 +333,6 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; letter-spacing: -0.01em; }
     .workflow { grid-template-columns: 1fr; }
 }
 
-/* ---------- Announcements ---------- */
 .feed { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .feed__item {
     background: var(--bg-panel);

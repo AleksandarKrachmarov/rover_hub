@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}@{{ creator.username }} | Rover Hub{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/creators_list.css' %}">
+    <link rel="stylesheet" href="{% static 'css/creator_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+    <nav class="cdet-back" aria-label="Breadcrumb">
+        <a class="mono" href="{% url 'accounts:creators_list' %}">&larr; Back to creators</a>
+    </nav>
+
+    <section class="cdet-profile">
+        <div class="cdet-profile__id">
+            <div class="clist-avatar cdet-avatar">
+                {% if creator.profile.avatar %}
+                    <img src="{{ creator.profile.avatar.url }}" alt="{{ creator.username }} avatar">
+                {% else %}
+                    <span class="clist-avatar__fallback mono" aria-hidden="true">{{ creator.username|slice:":2"|upper }}</span>
+                {% endif %}
+            </div>
+
+            <div class="cdet-profile__meta">
+                <div class="cdet-badges">
+                    {% if creator.profile.role %}
+                        <span class="tag clist-role clist-role--{{ creator.profile.role|lower }} cdet-role">
+                            <span class="clist-role__dot" aria-hidden="true"></span>
+                            <span class="cdet-role__label">Role //</span>{{ creator.profile.role }}
+                        </span>
+                    {% endif %}
+                    <span class="mono cdet-joined">Active since {{ creator.date_joined|date:"M Y" }}</span>
+                </div>
+
+                <p class="eyebrow">// engineer profile</p>
+                <h1 class="cdet-name">@{{ creator.username }}</h1>
+                {% if creator.first_name or creator.last_name %}
+                    <p class="cdet-fullname">{{ creator.first_name }} {{ creator.last_name }}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="cdet-bio">
+            <span class="cdet-label mono">// Engineering bio</span>
+            {% if creator.profile.bio %}
+                <p>{{ creator.profile.bio }}</p>
+            {% else %}
+                <p class="cdet-bio--empty">No engineering bio provided yet.</p>
+            {% endif %}
+        </div>
+
+        <aside class="cdet-telemetry" aria-label="Creator telemetry">
+            <div class="cdet-stat mono">
+                <span class="cdet-label">Total builds</span>
+                <span class="cdet-stat__value">{{ projects_count }}</span>
+            </div>
+        </aside>
+    </section>
+
+    <div class="clist-head cdet-section-head">
+        <div>
+            <p class="eyebrow">// hardware archive</p>
+            <h2>Published Rover Builds ({{ projects_count }})</h2>
+        </div>
+    </div>
+
+    {% if creator_projects %}
+        <ul class="clist-grid">
+            {% for project in creator_projects %}
+                <li class="clist-card cdet-project">
+                    <div class="cdet-project__media">
+                        {% if project.cover_image %}
+                            <img src="{{ project.cover_image.url }}" alt="{{ project.name }}" loading="lazy">
+                        {% else %}
+                            <div class="cdet-project__placeholder" role="img" aria-label="No cover image for {{ project.name }}">
+                                <span class="mono">NO VISUAL FEED</span>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <p class="cdet-project__meta mono">
+                        {% if project.status %}
+                            <span class="tag tag--accent">{{ project.get_status_display }}</span>
+                        {% endif %}
+                        <span>{{ project.created_at|date:"d M Y" }}</span>
+                    </p>
+
+                    <h3 class="cdet-project__title">{{ project.name }}</h3>
+
+                    {% if project.description %}
+                        <p class="cdet-project__desc">{{ project.description|truncatechars:130 }}</p>
+                    {% else %}
+                        <p class="cdet-project__desc cdet-bio--empty">No description provided.</p>
+                    {% endif %}
+
+                    <div class="clist-card__foot">
+                        <a href="{% url 'projects:project_detail' project.pk %}" class="btn btn--sm">Inspect Build &rarr;</a>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="empty">
+            <p class="empty__code">// NO SIGNAL</p>
+            <p>@{{ creator.username }} hasn't logged any rover projects yet.</p>
+        </div>
+    {% endif %}
+{% endblock %}

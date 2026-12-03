@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Creators | Rover Hub{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/creators_list.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="clist-head">
+        <div>
+            <p class="eyebrow">// roster · active engineers</p>
+            <h1>Rover Hub Creators</h1>
+            <p class="clist-head__sub">Verified builders contributing hardware and telemetry builds.</p>
+        </div>
+        {% if page_obj %}
+            <p class="clist-counter mono">
+                <span class="dot" aria-hidden="true"></span>
+                <strong>{{ page_obj.paginator.count }}</strong> active creators
+            </p>
+        {% endif %}
+    </div>
+
+    <form method="get" class="clist-toolbar" action="{% url 'accounts:creators_list' %}">
+        <input
+            class="clist-toolbar__search"
+            type="text"
+            name="search"
+            value="{{ current_search }}"
+            placeholder="Search by username or name..."
+            aria-label="Search creators"
+        >
+
+        <select name="sort" aria-label="Sort creators">
+            <option value="username_asc" {% if selected_sort == 'username_asc' %}selected{% endif %}>Username (A - Z)</option>
+            <option value="username_desc" {% if selected_sort == 'username_desc' %}selected{% endif %}>Username (Z - A)</option>
+            <option value="projects_count_desc" {% if selected_sort == 'projects_count_desc' %}selected{% endif %}>Most Projects</option>
+            <option value="projects_count_asc" {% if selected_sort == 'projects_count_asc' %}selected{% endif %}>Fewest Projects</option>
+        </select>
+
+        <div class="clist-toolbar__actions">
+            <button type="submit" class="btn btn--primary btn--sm">Filter</button>
+            {% if current_search or selected_sort != 'username_asc' %}
+                <a href="{% url 'accounts:creators_list' %}" class="btn btn--sm">Reset</a>
+            {% endif %}
+        </div>
+    </form>
+
+    {% if creators %}
+        <ul class="clist-grid">
+            {% for creator in creators %}
+                <li class="clist-card">
+                    <div class="clist-card__top">
+                        <div class="clist-avatar">
+                            {% if creator.profile.avatar %}
+                                <img src="{{ creator.profile.avatar.url }}" alt="{{ creator.username }} avatar" loading="lazy">
+                            {% else %}
+                                <span class="clist-avatar__fallback mono" aria-hidden="true">{{ creator.username|slice:":2"|upper }}</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="clist-identity">
+                            {% if creator.profile.role %}
+                                <span class="tag clist-role clist-role--{{ creator.profile.role|lower }}">
+                                    <span class="clist-role__dot" aria-hidden="true"></span>{{ creator.profile.role }}
+                                </span>
+                            {% endif %}
+                            <h2 class="clist-card__name">@{{ creator.username }}</h2>
+                            {% if creator.first_name or creator.last_name %}
+                                <p class="clist-card__fullname">{{ creator.first_name }} {{ creator.last_name }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    {% if creator.profile.bio %}
+                        <p class="clist-card__bio">{{ creator.profile.bio|truncatechars:120 }}</p>
+                    {% else %}
+                        <p class="clist-card__bio clist-card__bio--empty">No engineering bio provided yet.</p>
+                    {% endif %}
+
+                    <div class="clist-card__foot">
+                        <p class="clist-stat mono">
+                            <span class="clist-stat__label">Builds</span>
+                            <span class="clist-stat__value">{{ creator.projects_count }}</span>
+                        </p>
+                        <a href="{% url 'accounts:creator_detail' creator.pk %}" class="btn btn--sm">Inspect Profile &rarr;</a>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+
+        {% if is_paginated %}
+            <nav class="clist-pager" aria-label="Creators pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}&search={{ current_search|urlencode }}&sort={{ selected_sort }}" class="btn btn--sm">&laquo; Prev</a>
+                {% endif %}
+
+                <span class="mono clist-pager__info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}&search={{ current_search|urlencode }}&sort={{ selected_sort }}" class="btn btn--sm">Next &raquo;</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    {% else %}
+        <div class="empty">
+            {% if current_search %}
+                <p class="empty__code">// NO MATCH</p>
+                <p>No builders matched "{{ current_search }}".</p>
+                <p class="clist-empty__action">
+                    <a href="{% url 'accounts:creators_list' %}" class="btn btn--primary btn--sm">Clear Search</a>
+                </p>
+            {% else %}
+                <p class="empty__code">// NO SIGNAL</p>
+                <p>No users have published a rover project yet.</p>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}
