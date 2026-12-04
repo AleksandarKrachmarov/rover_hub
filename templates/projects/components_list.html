@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Rover Hub - Components{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/components_list.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="comp-head">
+        <div>
+            <p class="eyebrow">// hardware registry</p>
+            <h1>Components Catalog</h1>
+        </div>
+        <p class="comp-counter mono">
+            <span class="dot" aria-hidden="true"></span>
+            <strong>{{ page_obj.paginator.count }}</strong> components
+        </p>
+    </div>
+
+    <form class="comp-toolbar" method="get" action="{% url 'projects:components_list' %}">
+        <input
+            class="comp-toolbar__search"
+            type="text"
+            name="search"
+            placeholder="Search by name, manufacturer or description..."
+            aria-label="Search components"
+            value="{{ current_search }}"
+        >
+
+        <select name="category" aria-label="Filter by category">
+            <option value="">All categories</option>
+            {% for value, label in categories %}
+                <option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+
+        <select name="sort" aria-label="Sort components">
+            <option value="name_asc" {% if selected_sort == 'name_asc' %}selected{% endif %}>Name (A-Z)</option>
+            <option value="name_desc" {% if selected_sort == 'name_desc' %}selected{% endif %}>Name (Z-A)</option>
+            <option value="newest" {% if selected_sort == 'newest' %}selected{% endif %}>Newest first</option>
+            <option value="oldest" {% if selected_sort == 'oldest' %}selected{% endif %}>Oldest first</option>
+        </select>
+
+        <div class="comp-toolbar__actions">
+            <button type="submit" class="btn btn--primary btn--sm">Apply</button>
+            <a class="btn btn--sm" href="{% url 'projects:components_list' %}">Reset filters</a>
+        </div>
+    </form>
+
+    {% if components %}
+        <ul class="comp-grid">
+            {% for component in components %}
+                <li class="comp-card">
+                    <div class="comp-card__media">
+                        {% if component.photo %}
+                            <img src="{{ component.photo.url }}" alt="{{ component.name }}" loading="lazy">
+                        {% else %}
+                            <div class="comp-card__placeholder" role="img" aria-label="No photo for {{ component.name }}">
+                                <span class="mono">NO VISUAL FEED</span>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="comp-card__top">
+                        <h3 class="comp-card__title">{{ component.name }}</h3>
+                        <span class="tag tag--accent comp-card__badge">{{ component.get_category_display }}</span>
+                    </div>
+
+                    {% if component.description %}
+                        <p class="comp-card__desc">{{ component.description|truncatewords:25 }}</p>
+                    {% endif %}
+
+                    {% if component.manufacturer %}
+                        <p class="comp-card__mfr mono"><strong>Mfr:</strong> {{ component.manufacturer }}</p>
+                    {% endif %}
+
+                    <p class="comp-card__foot mono">Registered {{ component.created_at|date:"Y-m-d" }}</p>
+                </li>
+            {% endfor %}
+        </ul>
+
+        {% if is_paginated %}
+            <nav class="comp-pager" aria-label="Pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.previous_page_number }}" class="btn btn--sm">Previous</a>
+                {% endif %}
+
+                <span class="mono comp-pager__info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+                {% if page_obj.has_next %}
+                    <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.next_page_number }}" class="btn btn--sm">Next</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    {% else %}
+        <div class="empty">
+            <p class="empty__code">// NO SIGNAL</p>
+            <p>No components match your criteria.</p>
+        </div>
+    {% endif %}
+{% endblock %}

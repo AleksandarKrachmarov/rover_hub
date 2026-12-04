@@ -27,7 +27,7 @@ class CreatorsListView(ListView):
     model = User
     template_name = 'accounts/creators_list.html'
     context_object_name = 'creators'
-    paginate_by = 9
+    paginate_by = 12
 
     SORT_OPTIONS = {
         'username_asc': ('username',),

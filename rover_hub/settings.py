@@ -28,12 +28,12 @@ if env_path.exists():
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-uu=cfzs!u878_03fu7wv$4^68c2&cj=-@fgqtxh%j2$hy6oe$z'
+SECRET_KEY = os.environ.get("SECRET_KEY") or 'fallback-key'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
 
 
 # Application definition

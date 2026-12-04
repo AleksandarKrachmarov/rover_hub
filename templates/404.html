@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}404 - Signal lost - Rover Hub{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/error_404.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="err404" aria-labelledby="err404-title">
+    <div class="err404__block">
+        <div class="err404__display">
+            <span class="err404__tick err404__tick--tl" aria-hidden="true"></span>
+            <span class="err404__tick err404__tick--tr" aria-hidden="true"></span>
+            <span class="err404__tick err404__tick--bl" aria-hidden="true"></span>
+            <span class="err404__tick err404__tick--br" aria-hidden="true"></span>
+            <span class="err404__line err404__line--l" aria-hidden="true"></span>
+            <span class="err404__line err404__line--r" aria-hidden="true"></span>
+            <p class="err404__code" aria-hidden="true">404</p>
+        </div>
+
+        <h1 id="err404-title" class="err404__title">Signal lost</h1>
+        <p class="err404__text">
+            No signal or data was found at this address. The page or resource
+            you requested may have been deleted, retired, or never existed.
+        </p>
+        <a class="btn btn--primary err404__btn" href="{% url 'core:home' %}">Return to Base</a>
+    </div>
+</section>
+{% endblock %}

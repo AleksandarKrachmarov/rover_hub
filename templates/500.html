@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}500 - Server error - Rover Hub{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/error_500.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="err500" aria-labelledby="err500-title">
+    <div class="err500__block">
+        <div class="err500__display">
+            <span class="err500__tick err500__tick--tl" aria-hidden="true"></span>
+            <span class="err500__tick err500__tick--tr" aria-hidden="true"></span>
+            <span class="err500__tick err500__tick--bl" aria-hidden="true"></span>
+            <span class="err500__tick err500__tick--br" aria-hidden="true"></span>
+            <span class="err500__line err500__line--l" aria-hidden="true"></span>
+            <span class="err500__line err500__line--r" aria-hidden="true"></span>
+            <p class="err500__code" aria-hidden="true">500</p>
+        </div>
+
+        <h1 id="err500-title" class="err500__title">Server error</h1>
+        <p class="err500__text">
+            The server hit an unexpected problem while handling your request.
+            Please try again in a moment.
+        </p>
+        <a class="btn btn--primary err500__btn" href="{% url 'core:home' %}">Return to Base</a>
+    </div>
+</section>
+{% endblock %}
