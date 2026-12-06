@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Delete {{ object.title }} - Rover Hub{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/project_form.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="pf">
+    <div class="pf-card pf-card--danger">
+        <header class="pf-card__head">
+            <p class="eyebrow pf-eyebrow--danger">// confirmation required</p>
+            <h1>Delete Build Log</h1>
+            <p class="pf-card__sub mono">this action cannot be undone</p>
+        </header>
+
+        <div class="pf-alert" role="alert">
+            <strong class="mono">// warning</strong>
+            <p>
+                You are about to permanently delete the build log <strong>{{ object.title }}</strong>
+                from <strong>{{ object.project.name }}</strong>.
+                The entry{% if object.photo %} and its photo reference{% endif %} will be removed and cannot be recovered.
+            </p>
+        </div>
+
+        <dl class="pf-summary mono">
+            <div class="pf-summary__item"><dt>Build log</dt><dd>{{ object.title }}</dd></div>
+            <div class="pf-summary__item"><dt>Project</dt><dd>{{ object.project.name }}</dd></div>
+            <div class="pf-summary__item"><dt>Author</dt><dd>{{ object.author.username }}</dd></div>
+            <div class="pf-summary__item"><dt>Logged</dt><dd>{{ object.created_at|date:"Y-m-d H:i" }}</dd></div>
+            <div class="pf-summary__item"><dt>Photo</dt><dd>{% if object.photo %}attached{% else %}none{% endif %}</dd></div>
+        </dl>
+
+        <form class="pf-actions" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn--danger">Confirm Delete</button>
+            <a href="{% url 'projects:build_log_detail' object.pk %}" class="btn">Cancel</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

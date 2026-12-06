@@ -10,6 +10,7 @@
 }
 .plist-head h1 { margin: 0; font-size: 1.8rem; }
 .plist-head .eyebrow { margin-bottom: 6px; }
+.plist-head__side { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
 
 .plist-counter {
     display: inline-flex;

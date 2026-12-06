@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }} - Rover Hub{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/project_form.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="pf">
+    <nav class="pf-crumbs mono" aria-label="Breadcrumb">
+        {% if object %}
+            <a href="{% url 'projects:project_detail' object.pk %}">&larr; Back to {{ object.name }}</a>
+        {% else %}
+            <a href="{% url 'projects:projects_list' %}">&larr; Back to Projects Registry</a>
+        {% endif %}
+    </nav>
+
+    <div class="pf-card">
+        <header class="pf-card__head">
+            <p class="eyebrow">{% if object %}// edit project record{% else %}// new project record{% endif %}</p>
+            <h1>{{ title }}</h1>
+            <p class="pf-card__sub mono">
+                {% if object %}update specifications, status and tags{% else %}initialize a new rover build in the lab{% endif %}
+            </p>
+        </header>
+
+        {% if form.errors %}
+            <div class="pf-alert" role="alert">
+                <strong class="mono">// submission rejected</strong>
+                {% if form.non_field_errors %}
+                    <ul>
+                        {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+                    </ul>
+                {% else %}
+                    <p>Please correct the highlighted fields below.</p>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <form class="pf-form" method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+
+            <div class="pf-field{% if form.name.errors %} pf-field--error{% endif %}">
+                <label class="pf-label" for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+                {{ form.name }}
+                {% if form.name.help_text %}<p class="pf-help">{{ form.name.help_text }}</p>{% endif %}
+                {% if form.name.errors %}
+                    <ul class="pf-errors" role="alert">{% for e in form.name.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+
+            <div class="pf-field{% if form.status.errors %} pf-field--error{% endif %}">
+                <label class="pf-label" for="{{ form.status.id_for_label }}">{{ form.status.label }}</label>
+                {{ form.status }}
+                {% if form.status.errors %}
+                    <ul class="pf-errors" role="alert">{% for e in form.status.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+
+            <div class="pf-field{% if form.description.errors %} pf-field--error{% endif %}">
+                <label class="pf-label" for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+                {{ form.description }}
+                {% if form.description.errors %}
+                    <ul class="pf-errors" role="alert">{% for e in form.description.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+
+            <div class="pf-field pf-field--file{% if form.cover_image.errors %} pf-field--error{% endif %}">
+                <label class="pf-label" for="{{ form.cover_image.id_for_label }}">{{ form.cover_image.label }}</label>
+                {% if object and object.cover_image %}
+                    <div class="pf-preview">
+                        <img src="{{ object.cover_image.url }}" alt="Current cover of {{ object.name }}">
+                        <span class="pf-preview__cap mono">current feed: {{ object.cover_image.name }}</span>
+                    </div>
+                {% endif %}
+                <div class="pf-drop">
+                    <span class="pf-drop__tag mono">{% if object and object.cover_image %}Change{% else %}Upload{% endif %}</span>
+                    <input type="file" name="{{ form.cover_image.html_name }}" id="{{ form.cover_image.id_for_label }}" accept="image/*">
+                    {% if object and object.cover_image %}
+                        <label class="pf-clear mono" for="{{ form.cover_image.html_name }}-clear_id">
+                            <input class="pf-clear__input" type="checkbox" name="{{ form.cover_image.html_name }}-clear" id="{{ form.cover_image.html_name }}-clear_id">
+                            <span class="pf-clear__box" aria-hidden="true"></span>
+                            <span class="pf-clear__text">Clear</span>
+                        </label>
+                    {% endif %}
+                </div>
+                {% if form.cover_image.errors %}
+                    <ul class="pf-errors" role="alert">{% for e in form.cover_image.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+
+            <fieldset class="pf-field pf-fieldset{% if form.tags.errors %} pf-field--error{% endif %}">
+                <legend class="pf-label">{{ form.tags.label }}</legend>
+                <div class="pf-tags">{{ form.tags }}</div>
+                {% if form.tags.errors %}
+                    <ul class="pf-errors" role="alert">{% for e in form.tags.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
+            </fieldset>
+
+            <div class="pf-actions">
+                <button type="submit" class="btn btn--primary">{{ submit_text }}</button>
+                {% if object %}
+                    <a href="{% url 'projects:project_detail' object.pk %}" class="btn">Cancel</a>
+                {% else %}
+                    <a href="{% url 'projects:projects_list' %}" class="btn">Cancel</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

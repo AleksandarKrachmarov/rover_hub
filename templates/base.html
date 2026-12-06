@@ -22,7 +22,7 @@
             <nav class="nav" aria-label="Main">
                 <a href="{% url 'core:home' %}">Home</a>
                 <a href="{% url 'projects:projects_list' %}">Projects</a>
-                <a href="{% url 'projects:components_list' %}">Components</a>
+                <a href="{% url 'components:components_list' %}">Components</a>
                 <a href="{% url 'accounts:creators_list' %}">Creators</a>
                 {% if user.is_authenticated %}
                     <span class="nav__user">

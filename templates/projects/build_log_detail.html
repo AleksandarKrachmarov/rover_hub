@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ build_log.title }} - {{ build_log.project.name }} - Rover Hub{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/buildlog_detail.css' %}?v=3">
+{% endblock %}
+
+{% block content %}
+    <article class="bl">
+        <nav class="bl-crumbs mono" aria-label="Breadcrumb">
+            <a href="{% url 'projects:project_detail' build_log.project.pk %}">&larr; Back to {{ build_log.project.name }}</a>
+            <span class="bl-crumbs__sep" aria-hidden="true">/</span>
+            <span class="bl-crumbs__here">Build Log #{{ build_log.pk }}</span>
+        </nav>
+
+        <header class="bl-head">
+            <p class="eyebrow">// build log entry</p>
+            <h1>{{ build_log.title }}</h1>
+
+            <dl class="bl-meta mono">
+                <div class="bl-meta__item">
+                    <dt>Project</dt>
+                    <dd><a href="{% url 'projects:project_detail' build_log.project.pk %}">{{ build_log.project.name }}</a></dd>
+                </div>
+                <div class="bl-meta__item">
+                    <dt>Author</dt>
+                    <dd>{{ build_log.author.username }}</dd>
+                </div>
+                <div class="bl-meta__item">
+                    <dt>Logged</dt>
+                    <dd>{{ build_log.created_at|date:"Y-m-d H:i" }}</dd>
+                </div>
+            </dl>
+
+            {% if request.user.is_authenticated and request.user == build_log.project.creator %}
+                <div class="bl-actions" role="group" aria-label="Build log actions">
+                    <a class="btn btn--primary btn--sm bl-btn mono" href="{% url 'projects:build_log_update' build_log.pk %}">Update</a>
+                    <a class="btn btn--sm bl-btn bl-btn-danger mono" href="{% url 'projects:build_log_delete' build_log.pk %}">Delete</a>
+                </div>
+            {% endif %}
+        </header>
+
+        <div class="bl-layout">
+            <section class="bl-panel">
+                <h2 class="bl-panel__title">Log Notes</h2>
+                <div class="bl-prose">{{ build_log.description|linebreaks }}</div>
+            </section>
+
+            <aside class="bl-side">
+                <section class="bl-panel">
+                    <h2 class="bl-panel__title">Visual Feed</h2>
+                    <div class="bl-photo">
+                        {% if build_log.photo %}
+                            <img src="{{ build_log.photo.url }}" alt="{{ build_log.title }}">
+                        {% else %}
+                            <div class="bl-photo__placeholder" role="img" aria-label="No photo attached to {{ build_log.title }}">
+                                <span class="mono">NO VISUAL FEED</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </article>
+{% endblock %}

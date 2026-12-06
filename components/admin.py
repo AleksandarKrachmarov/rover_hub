@@ -1,14 +1,14 @@
 from django.contrib import admin
 
-from build_logs.models import BuildLog
+from components.models import Component
 
 
-@admin.register(BuildLog)
-class BuildLogAdmin(admin.ModelAdmin):
-    list_display = ['title', 'short_description', 'author', 'project', 'has_photo', 'created_at']
-    search_fields = ['title', 'description', 'author__username', 'project__name']
-    list_filter = ['author', 'project', 'created_at']
-    date_hierarchy = 'created_at'
+@admin.register(Component)
+class ComponentAdmin(admin.ModelAdmin):
+    list_display = ['name', 'short_description', 'manufacturer', 'has_photo', 'category', 'created_at']
+    search_fields = ['name', 'description', 'manufacturer']
+    list_filter = ['category', 'created_at']
+    ordering = ['name']
     readonly_fields = ['created_at']
 
     @admin.display(description='description')
@@ -20,3 +20,4 @@ class BuildLogAdmin(admin.ModelAdmin):
     @admin.display(boolean=True, description='photo')
     def has_photo(self, obj):
         return bool(obj.photo)
+

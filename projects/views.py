@@ -1,11 +1,16 @@
-from django.contrib.auth import get_user_model
-from django.db.models import Q
-from django.views.generic import ListView, DetailView
+from typing import Any
 
-from projects.models import Project, Tag, Component
+from django.contrib.auth import get_user_model
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.shortcuts import get_object_or_404
+from django.urls import reverse_lazy
+from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
+
+from projects.forms import ProjectForm, BuildLogForm
+from projects.mixins import ProjectOwnerMixin, ProjectCreatorBuildLogMixin
+from projects.models import Project, Tag, BuildLog
 
 User = get_user_model()
-
 
 class ProjectListView(ListView):
     model = Project
@@ -57,6 +62,7 @@ class ProjectListView(ListView):
         context = super().get_context_data(**kwargs)
 
         query_params = self.request.GET.copy()
+        query_params.pop('page', None)
 
         context.update({
             'total_projects_count': Project.objects.count(),
@@ -96,57 +102,112 @@ class ProjectDetailView(DetailView):
 
         return context
 
-class ComponentsListView(ListView):
-    model = Component
-    template_name = 'projects/components_list.html'
-    context_object_name = 'components'
-    paginate_by = 12
+class ProjectCreateView(LoginRequiredMixin, CreateView):
+    model = Project
+    form_class = ProjectForm
+    template_name = 'projects/project_create_and_update.html'
 
-    SORT_OPTIONS = {
-        'newest': '-created_at',
-        'oldest': 'created_at',
-        'name_asc': 'name',
-        'name_desc': '-name',
-    }
+    def form_valid(self, form):
+        form.instance.creator = self.request.user
+        return super().form_valid(form)
+
+    def get_success_url(self):
+        return reverse_lazy('projects:project_detail', kwargs={'pk': self.object.pk})
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = 'Create Project'
+        context['submit_text'] = 'Create Project'
+
+        return context
+
+class ProjectUpdateView(LoginRequiredMixin, ProjectOwnerMixin, UpdateView):
+    model = Project
+    form_class = ProjectForm
+    template_name = 'projects/project_create_and_update.html'
+
+    def get_success_url(self):
+        return reverse_lazy('projects:project_detail', kwargs={'pk': self.object.pk})
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = 'Edit Project'
+        context['submit_text'] = 'Save Changes'
+
+        return context
+
+class ProjectDeleteView(LoginRequiredMixin, ProjectOwnerMixin, DeleteView):
+    model = Project
+    template_name = 'projects/project_delete.html'
+    success_url = reverse_lazy('projects:projects_list')
+
+
+class BuildLogDetailView(DetailView):
+    model = BuildLog
+    template_name = 'projects/build_log_detail.html'
+    context_object_name = 'build_log'
 
     def get_queryset(self):
-        queryset = Component.objects.all()
-        queryset = self.filter(queryset)
-        queryset = self.sort(queryset)
-
+        queryset = BuildLog.objects.select_related('project', 'project__creator', 'author')
         return queryset
 
-    def filter(self, queryset):
-        search = self.request.GET.get('search', '').strip()
-        category = self.request.GET.get('category', '').strip()
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        user = self.request.user
+        log = self.object
+        context['user_is_owner'] = user.is_authenticated and log.author == user
 
-        if search:
-            queryset = queryset.filter(
-                Q(name__icontains=search)|
-                Q(description__icontains=search)|
-                Q(manufacturer__icontains=search))
+        return context
 
-        if category:
-            queryset = queryset.filter(category=category)
+class BuildLogCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
+    model = BuildLog
+    form_class = BuildLogForm
+    template_name = 'projects/build_log_create_and_update.html'
 
-        return queryset
+    def setup(self, request, *args, **kwargs):
+        super().setup(request, *args, **kwargs)
+        self.project = get_object_or_404(Project, pk=kwargs['project_pk'])
 
-    def sort(self, queryset):
-        sort_key = self.request.GET.get('sort', 'name_asc').strip()
-        ordering = self.SORT_OPTIONS.get(sort_key, 'name').strip()
+    def test_func(self):
+        return self.project.creator == self.request.user
 
-        return queryset.order_by(ordering)
+    def form_valid(self, form):
+        form.instance.project = self.project
+        form.instance.author = self.request.user
+        return super().form_valid(form)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
-        context['categories'] = Component.Category.choices
-        context['current_search'] = self.request.GET.get('search', '').strip()
-        context['selected_category'] = self.request.GET.get('category', '').strip()
-        context['selected_sort'] = self.request.GET.get('sort', 'name_asc').strip()
-
-        query_params = self.request.GET.copy()
-        query_params.pop('page', None)
-        context['query_string'] = query_params.urlencode()
+        context['project'] = self.project
+        context['title'] = 'Create Build Log'
+        context['submit_text'] = 'Create Build Log'
 
         return context
+
+    def get_success_url(self):
+        return reverse_lazy('projects:build_log_detail', kwargs={'pk': self.object.pk})
+
+class BuildLogUpdateView(LoginRequiredMixin, ProjectCreatorBuildLogMixin, UpdateView):
+    model = BuildLog
+    form_class = BuildLogForm
+    template_name = 'projects/build_log_create_and_update.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        context['project'] = self.object.project
+        context['title'] = 'Edit Build Log'
+        context['submit_text'] = 'Save Changes'
+
+        return context
+
+    def get_success_url(self):
+        return reverse_lazy('projects:build_log_detail', kwargs={'pk': self.object.pk})
+
+class BuildLogDeleteView(LoginRequiredMixin, ProjectCreatorBuildLogMixin, DeleteView):
+    model = BuildLog
+    template_name = 'projects/build_log_delete.html'
+
+    def get_success_url(self):
+        return reverse_lazy('projects:project_detail', kwargs={'pk': self.object.project.pk})

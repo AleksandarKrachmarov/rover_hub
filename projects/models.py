@@ -8,26 +8,6 @@ class Tag(models.Model):
     def __str__(self):
         return self.name
 
-class Component(models.Model):
-    class Category(models.TextChoices):
-        CONTROLLER = 'controller', 'Controller'
-        SENSOR = 'sensor', 'Sensor'
-        MOTOR = 'motor', 'Motor'
-        POWER = 'power', 'Power'
-        CHASSIS = 'chassis', 'Chassis'
-        OTHER = 'other', 'Other'
-
-
-    name = models.CharField(max_length=100)
-    description = models.TextField(blank=True)
-    manufacturer = models.CharField(max_length=120, blank=True)
-    photo = models.ImageField(upload_to='projects/components/', blank=True, null=True)
-    category = models.CharField(choices=Category.choices, max_length=20)
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    def __str__(self):
-        return f'{self.name} ({self.get_category_display()})'
-
 class Project(models.Model):
     class Status(models.TextChoices):
         PLANNING = 'planning', 'Planning'
@@ -42,7 +22,7 @@ class Project(models.Model):
     creator = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='projects')
     tags = models.ManyToManyField(Tag,  blank=True)
     components = models.ManyToManyField(
-        Component,
+        'components.Component',
         through='ProjectComponent',
         blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -53,8 +33,22 @@ class Project(models.Model):
 
 class ProjectComponent(models.Model):
     project = models.ForeignKey(Project, on_delete=models.CASCADE)
-    component = models.ForeignKey(Component, on_delete=models.CASCADE)
+    component = models.ForeignKey('components.Component', on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField(default=1)
 
     def __str__(self):
         return f'{self.project.name} - {self.component.name} | qty: {self.quantity}'
+
+class BuildLog(models.Model):
+    project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name='logs')
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    title = models.CharField(max_length=200)
+    description = models.TextField()
+    photo = models.ImageField(upload_to='build_logs/', blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'Project: {self.project.name} - "{self.title}"'

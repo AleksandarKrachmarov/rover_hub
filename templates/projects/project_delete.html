@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Delete {{ object.name }} - Rover Hub{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/project_form.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="pf">
+    <div class="pf-card pf-card--danger">
+        <header class="pf-card__head">
+            <p class="eyebrow pf-eyebrow--danger">// confirmation required</p>
+            <h1>Delete Project</h1>
+            <p class="pf-card__sub mono">this action cannot be undone</p>
+        </header>
+
+        <div class="pf-alert" role="alert">
+            <strong class="mono">// warning</strong>
+            <p>
+                You are about to permanently delete <strong>{{ object.name }}</strong>.
+                All related records &mdash; build logs and bill-of-materials component
+                allocations &mdash; will be deleted with it.
+            </p>
+        </div>
+
+        <dl class="pf-summary mono">
+            <div class="pf-summary__item"><dt>Project</dt><dd>{{ object.name }}</dd></div>
+            <div class="pf-summary__item"><dt>Status</dt><dd>{{ object.get_status_display }}</dd></div>
+            <div class="pf-summary__item"><dt>Created</dt><dd>{{ object.created_at|date:"Y-m-d" }}</dd></div>
+            <div class="pf-summary__item"><dt>Build logs</dt><dd>{{ object.logs.count }}</dd></div>
+            <div class="pf-summary__item"><dt>Components</dt><dd>{{ object.projectcomponent_set.count }}</dd></div>
+        </dl>
+
+        <form class="pf-actions" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn--danger">Confirm Delete</button>
+            <a href="{% url 'projects:project_detail' object.pk %}" class="btn">Cancel</a>
+        </form>
+    </div>
+</section>
+{% endblock %}
