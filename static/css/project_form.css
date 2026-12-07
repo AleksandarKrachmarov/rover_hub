@@ -65,6 +65,7 @@
 .pf-help { margin: 0; font-size: 0.75rem; color: var(--text-dim); }
 
 .pf-field input[type="text"],
+.pf-field input[type="number"],
 .pf-field select,
 .pf-field textarea {
     width: 100%;
@@ -79,6 +80,7 @@
     transition: border-color .15s, box-shadow .15s;
 }
 .pf-field textarea { resize: vertical; min-height: 120px; line-height: 1.5; }
+.pf-field select { appearance: auto; cursor: pointer; }
 .pf-field input:focus,
 .pf-field select:focus,
 .pf-field textarea:focus {
@@ -164,6 +166,7 @@
 .pf-tags label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .pf-field--error input[type="text"],
+.pf-field--error input[type="number"],
 .pf-field--error select,
 .pf-field--error textarea,
 .pf-field--error input[type="file"] { border-color: var(--danger); }

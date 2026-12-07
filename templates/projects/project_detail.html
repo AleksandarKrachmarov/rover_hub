@@ -61,13 +61,24 @@
                         Bill of Materials (Components)
                         <span class="pd-count mono">{{ project.projectcomponent_set.all|length }}</span>
                     </h2>
+                    {% if user_is_owner %}
+                        <div class="pd-panel__actions">
+                            <a class="btn btn--sm" href="{% url 'projects:project_component_add' project.pk %}">+ Add Component</a>
+                        </div>
+                    {% endif %}
                     {% if project.projectcomponent_set.all %}
                         <ul class="pd-bom">
                             {% for item in project.projectcomponent_set.all %}
-                                <li class="pd-bom__row">
+                                <li class="pd-bom__row{% if user_is_owner %} pd-bom__row--owner{% endif %}">
                                     <span class="pd-bom__name">{{ item.component.name }}</span>
                                     <span class="tag">{{ item.component.get_category_display }}</span>
                                     <span class="pd-bom__qty mono">&times; {{ item.quantity }}</span>
+                                    {% if user_is_owner %}
+                                        <span class="pd-bom__actions">
+                                            <a class="btn btn--sm" href="{% url 'projects:project_component_update' item.pk %}" aria-label="Edit {{ item.component.name }}">Edit</a>
+                                            <a class="btn btn--sm pd-btn-danger" href="{% url 'projects:project_component_delete' item.pk %}" aria-label="Delete {{ item.component.name }}">Delete</a>
+                                        </span>
+                                    {% endif %}
                                 </li>
                             {% endfor %}
                         </ul>
@@ -116,6 +127,25 @@
             </div>
 
             <aside class="pd-side">
+                {% if user_is_owner %}
+                    <section class="pd-panel pd-report">
+                        <h2 class="pd-panel__title">Engineering Report</h2>
+                        <p class="pd-report__note mono">// export components &amp; build logs as JSON</p>
+                        <form method="post" action="{% url 'projects:generate_report' project.pk %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn--sm pd-report__btn">Generate Report</button>
+                        </form>
+                        {% if report_url %}
+                            <div class="pd-report__latest">
+                                <span class="pd-report__stamp mono">latest: {{ report_updated|date:"Y-m-d H:i" }}</span>
+                                <a class="btn btn--sm btn--primary pd-report__btn" href="{{ report_url }}" target="_blank" rel="noopener">View JSON Report</a>
+                            </div>
+                        {% else %}
+                            <p class="pd-none mono">// no report generated yet</p>
+                        {% endif %}
+                    </section>
+                {% endif %}
+
                 <section class="pd-panel">
                     <h2 class="pd-panel__title">Visual Feed</h2>
                     <div class="pd-cover">

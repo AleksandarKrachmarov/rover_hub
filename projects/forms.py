@@ -1,6 +1,6 @@
 from django import forms
 
-from projects.models import Project, BuildLog
+from projects.models import Project, BuildLog, ProjectComponent
 
 
 class ProjectForm(forms.ModelForm):
@@ -16,3 +16,9 @@ class BuildLogForm(forms.ModelForm):
     class Meta:
         model = BuildLog
         fields = ['title', 'description', 'photo']
+
+class ProjectComponentForm(forms.ModelForm):
+    class Meta:
+        model = ProjectComponent
+        fields = ['component', 'quantity']
+        widgets = {'quantity': forms.NumberInput(attrs={'min': 1}),}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Remove {{ object.component.name }} - Rover Hub{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/project_form.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="pf">
+    <div class="pf-card pf-card--danger">
+        <header class="pf-card__head">
+            <p class="eyebrow pf-eyebrow--danger">// confirmation required</p>
+            <h1>Remove Component from Project</h1>
+            <p class="pf-card__sub mono">the catalogue component itself is not deleted</p>
+        </header>
+
+        <div class="pf-alert" role="alert">
+            <strong class="mono">// warning</strong>
+            <p>
+                You are about to remove <strong>{{ object.component.name }}</strong>
+                (qty: <strong>{{ object.quantity }}</strong>)
+                from the bill of materials of <strong>{{ object.project.name }}</strong>.
+            </p>
+        </div>
+
+        <dl class="pf-summary mono">
+            <div class="pf-summary__item"><dt>Component</dt><dd>{{ object.component.name }}</dd></div>
+            <div class="pf-summary__item"><dt>Category</dt><dd>{{ object.component.get_category_display }}</dd></div>
+            <div class="pf-summary__item"><dt>Quantity</dt><dd>&times; {{ object.quantity }}</dd></div>
+            <div class="pf-summary__item"><dt>Project</dt><dd>{{ object.project.name }}</dd></div>
+        </dl>
+
+        <form class="pf-actions" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn--danger">Confirm Remove</button>
+            <a href="{% url 'projects:project_detail' object.project.pk %}" class="btn">Cancel</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

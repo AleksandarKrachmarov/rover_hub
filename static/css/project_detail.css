@@ -235,3 +235,26 @@
 
 
 .pd-panel__actions { display: flex; justify-content: flex-end; margin: -4px 0 16px; }
+
+.pd-bom__row--owner { grid-template-columns: minmax(0, 1fr) auto auto auto; }
+.pd-bom__actions { display: inline-flex; gap: 8px; }
+
+@media (max-width: 560px) {
+    .pd-bom__row--owner { grid-template-columns: minmax(0, 1fr) auto; }
+    .pd-bom__actions { grid-column: 1 / -1; }
+    .pd-bom__actions .btn { flex: 1 1 0; justify-content: center; }
+}
+
+.pd-report { display: grid; gap: 12px; }
+.pd-report .pd-panel__title { margin-bottom: 0; }
+.pd-report__note { margin: 0; font-size: 0.72rem; color: var(--text-dim); }
+.pd-report form { margin: 0; }
+.pd-report__btn { width: 100%; justify-content: center; }
+.pd-report__latest {
+    display: grid;
+    gap: 8px;
+    padding: 10px;
+    background: var(--bg);
+    border: 1px dashed var(--border);
+}
+.pd-report__stamp { font-size: 0.7rem; color: var(--ok); }

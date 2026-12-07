@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }} - {{ project.name }} - Rover Hub{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/project_form.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="pf">
+    <nav class="pf-crumbs mono" aria-label="Breadcrumb">
+        <a href="{% url 'projects:project_detail' project.pk %}">&larr; Back to {{ project.name }}</a>
+    </nav>
+
+    <div class="pf-card">
+        <header class="pf-card__head">
+            <p class="eyebrow">{% if form.instance.pk %}// edit bom entry{% else %}// new bom entry{% endif %}</p>
+            <h1>{{ title }}</h1>
+            <p class="pf-card__sub mono">project: {{ project.name }}</p>
+        </header>
+
+        {% if form.errors %}
+            <div class="pf-alert" role="alert">
+                <strong class="mono">// submission rejected</strong>
+                {% if form.non_field_errors %}
+                    <ul>
+                        {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+                    </ul>
+                {% else %}
+                    <p>Please correct the highlighted fields below.</p>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <form class="pf-form" method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="pf-field{% if form.component.errors %} pf-field--error{% endif %}">
+                <label class="pf-label" for="{{ form.component.id_for_label }}">{{ form.component.label }}</label>
+                {{ form.component }}
+                {% if form.component.help_text %}<p class="pf-help">{{ form.component.help_text }}</p>{% endif %}
+                {% if form.component.errors %}
+                    <ul class="pf-errors" role="alert">{% for e in form.component.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+
+            <div class="pf-field{% if form.quantity.errors %} pf-field--error{% endif %}">
+                <label class="pf-label" for="{{ form.quantity.id_for_label }}">{{ form.quantity.label }}</label>
+                {{ form.quantity }}
+                {% if form.quantity.help_text %}<p class="pf-help">{{ form.quantity.help_text }}</p>{% endif %}
+                {% if form.quantity.errors %}
+                    <ul class="pf-errors" role="alert">{% for e in form.quantity.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+
+            <div class="pf-actions">
+                <button type="submit" class="btn btn--primary">{{ submit_text }}</button>
+                <a href="{% url 'projects:project_detail' project.pk %}" class="btn">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
