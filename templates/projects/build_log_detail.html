@@ -34,11 +34,15 @@
                 </div>
             </dl>
 
-            {% if request.user.is_authenticated and request.user == build_log.project.creator %}
-                <div class="bl-actions" role="group" aria-label="Build log actions">
-                    <a class="btn btn--primary btn--sm bl-btn mono" href="{% url 'projects:build_log_update' build_log.pk %}">Update</a>
-                    <a class="btn btn--sm bl-btn bl-btn-danger mono" href="{% url 'projects:build_log_delete' build_log.pk %}">Delete</a>
-                </div>
+            {% if request.user.is_authenticated %}
+                {% if request.user == build_log.project.creator or request.user == build_log.author or perms.projects.delete_buildlog or request.user.is_superuser %}
+                    <div class="bl-actions" role="group" aria-label="Build log actions">
+                        {% if request.user == build_log.project.creator %}
+                            <a class="btn btn--primary btn--sm bl-btn mono" href="{% url 'projects:build_log_update' build_log.pk %}">Update</a>
+                        {% endif %}
+                        <a class="btn btn--sm bl-btn bl-btn-danger mono" href="{% url 'projects:build_log_delete' build_log.pk %}">Delete</a>
+                    </div>
+                {% endif %}
             {% endif %}
         </header>
 

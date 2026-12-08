@@ -258,3 +258,8 @@
     border: 1px dashed var(--border);
 }
 .pd-report__stamp { font-size: 0.7rem; color: var(--ok); }
+
+.pd-api { display: grid; gap: 12px; }
+.pd-api .pd-panel__title { margin-bottom: 0; }
+.pd-api__note { margin: 0; font-size: 0.72rem; color: var(--text-dim); }
+.pd-api__btn { width: 100%; justify-content: center; }

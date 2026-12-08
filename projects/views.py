@@ -12,7 +12,7 @@ from django.views import View
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 
 from projects.forms import ProjectForm, BuildLogForm, ProjectComponentForm
-from projects.mixins import ProjectOwnerMixin, ProjectChildOwnerMixin
+from projects.mixins import ProjectOwnerMixin, ProjectChildOwnerMixin, OwnerOrModeratorDeleteMixin
 from projects.models import Project, Tag, BuildLog, ProjectComponent
 from projects.report_generator import generate_project_report
 
@@ -153,9 +153,10 @@ class ProjectUpdateView(LoginRequiredMixin, ProjectOwnerMixin, UpdateView):
 
         return context
 
-class ProjectDeleteView(LoginRequiredMixin, ProjectOwnerMixin, DeleteView):
+class ProjectDeleteView(LoginRequiredMixin, OwnerOrModeratorDeleteMixin, DeleteView):
     model = Project
     template_name = 'projects/project_delete.html'
+    moderator_permission = 'projects.delete_project'
     success_url = reverse_lazy('projects:projects_list')
 
 
@@ -215,8 +216,10 @@ class BuildLogUpdateView(LoginRequiredMixin, ProjectChildOwnerMixin, UpdateView)
     def get_success_url(self):
         return reverse('projects:build_log_detail', kwargs={'pk': self.object.pk})
 
-class BuildLogDeleteView(LoginRequiredMixin, ProjectChildOwnerMixin, DeleteView):
+class BuildLogDeleteView(LoginRequiredMixin, OwnerOrModeratorDeleteMixin, DeleteView):
     model = BuildLog
+    owner_field = 'author'
+    moderator_permission = 'projects.delete_buildlog'
     template_name = 'projects/build_log_delete.html'
 
     def get_success_url(self):

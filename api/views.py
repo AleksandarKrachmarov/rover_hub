@@ -5,13 +5,12 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from api.permissions import IsProjectCreator
 from api.serializers import ProjectSummarySerializer
 from projects.models import Project
 
 
 class ProjectSummaryAPIView(APIView):
-    permission_classes = (IsAuthenticated, IsProjectCreator)
+    permission_classes = (IsAuthenticated,)
 
     def get(self, request, pk):
         queryset = Project.objects.select_related('creator').annotate(
@@ -21,8 +20,6 @@ class ProjectSummaryAPIView(APIView):
         )
 
         project = get_object_or_404(queryset, pk=pk)
-
-        self.check_object_permissions(request, project)
         serializer = ProjectSummarySerializer(project)
 
         return Response(serializer.data)

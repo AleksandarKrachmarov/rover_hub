@@ -17,3 +17,21 @@ class ProjectChildOwnerMixin(UserPassesTestMixin):
 
     def test_func(self):
         return self.get_project().creator == self.request.user
+
+class OwnerOrModeratorDeleteMixin(UserPassesTestMixin):
+    moderator_permission = None
+    owner_field = 'creator'
+
+    def test_func(self):
+        obj = self.get_object()
+        user = self.request.user
+        owner = getattr(obj, self.owner_field, None)
+
+        is_owner = owner == user
+        is_moderator = (
+            user.is_superuser or
+            (self.moderator_permission and user.has_perm(self.moderator_permission)) or
+            user.groups.filter(name='Moderators').exists()
+        )
+
+        return is_owner or is_moderator

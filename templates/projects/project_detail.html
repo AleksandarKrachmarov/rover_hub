@@ -38,12 +38,14 @@
             </dl>
         </header>
 
-        {% if user_is_owner %}
+        {% if user_is_owner or perms.projects.delete_project or user.is_superuser %}
             <div class="pd-owner">
                 <span class="dot" aria-hidden="true"></span>
-                <span class="mono">Owner controls active</span>
+                <span class="mono">{% if user_is_owner %}Owner controls active{% else %}Moderator controls active{% endif %}</span>
                 <div class="pd-owner__actions">
-                    <a class="btn btn--sm" href="{% url 'projects:project_update' project.pk %}">Edit Project</a>
+                    {% if user_is_owner %}
+                        <a class="btn btn--sm" href="{% url 'projects:project_update' project.pk %}">Edit Project</a>
+                    {% endif %}
                     <a class="btn btn--sm pd-btn-danger" href="{% url 'projects:project_delete' project.pk %}">Delete Project</a>
                 </div>
             </div>
@@ -143,6 +145,14 @@
                         {% else %}
                             <p class="pd-none mono">// no report generated yet</p>
                         {% endif %}
+                    </section>
+                {% endif %}
+
+                {% if user.is_authenticated %}
+                    <section class="pd-panel pd-api">
+                        <h2 class="pd-panel__title">API Summary</h2>
+                        <p class="pd-api__note mono">// read-only metrics endpoint (GET)</p>
+                        <a class="btn btn--sm pd-api__btn" href="{% url 'api:project_summary' project.pk %}" target="_blank" rel="noopener">API Summary (JSON)</a>
                     </section>
                 {% endif %}
 
