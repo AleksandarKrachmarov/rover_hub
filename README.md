@@ -139,7 +139,7 @@ All views are CBVs: `ListView`, `DetailView`, `CreateView`, `UpdateView`, `Delet
 
 ```bash
 # 1. Clone the repository
-git clone <your-repository-url>
+git clone https://github.com/AleksandarKrachmarov/rover_hub
 cd rover_hub
 
 # 2. Create and activate a virtual environment
